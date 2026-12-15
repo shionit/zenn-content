@@ -1,7 +1,7 @@
 # Node 26 (LTS) on the current Alpine release, pinned to a digest for reproducible builds.
 # Renovate bumps the digest as the tag is rebuilt (new Node 26.x / Alpine) and opens a
 # separate PR for the next Node major. Avoid "lts-alpineX.Y": those tags freeze over time.
-FROM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5
+FROM node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e
 
 RUN apk add --no-cache git openssh && \
     apk add --no-cache --upgrade grep

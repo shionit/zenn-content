@@ -12,9 +12,17 @@
 
   "labels": ["dependencies"],
 
-  // Wait 5 days after a new release before creating a PR — avoids yanked or
+  // Wait 3 days after a new release before creating a PR — avoids yanked or
   // broken releases that are quickly patched by upstream maintainers.
-  "minimumReleaseAge": "5 days",
+  "minimumReleaseAge": "3 days",
+
+  // Security fixes skip minimumReleaseAge by default; apply the same wait.
+  "vulnerabilityAlerts": {
+    "minimumReleaseAge": "3 days"
+  },
+
+  // Squash every automerged PR.
+  "automergeStrategy": "squash",
 
   // GitHub Actions: always pin to digest (full commit SHA) so tags cannot be
   // silently mutated by a compromised upstream maintainer.
@@ -35,7 +43,7 @@
       "description": "Group and auto-merge GitHub Actions updates",
       "matchManagers": ["github-actions"],
       "groupName": "GitHub Actions",
-      "matchUpdateTypes": ["digest", "patch", "minor"],
+      "matchUpdateTypes": ["pin", "pinDigest", "digest", "patch", "minor"],
       "automerge": true,
       "automergeType": "pr"
     },
@@ -46,6 +54,15 @@
       "matchManagers": ["github-actions"],
       "matchUpdateTypes": ["major"],
       "automerge": false
+    },
+    {
+      // Writing tools only (textlint, prettier, zenn-cli) — nothing is shipped.
+      "description": "Auto-merge npm devDependencies minor and patch updates",
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["patch", "minor"],
+      "automerge": true,
+      "automergeType": "pr"
     },
     {
       // Group all textlint-related npm packages — they tend to release together.

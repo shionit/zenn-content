@@ -2,7 +2,7 @@
   "name": "zenn-content",
   "private": true,
   "devDependencies": {
-    "prettier": "3.10.2",
+    "prettier": "3.10.3",
     "textlint": "16.2.1",
     "textlint-rule-preset-ja-spacing": "3.1.0",
     "textlint-rule-preset-ja-technical-writing": "12.1.0",
